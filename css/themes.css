@@ -1,0 +1,232 @@
+/* =========================================
+   KARTA-APP — 5 MODÈLES / THÈMES
+   ========================================= */
+
+:root,
+[data-theme="luxe"] {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  --bg-page: #09090d;
+  --bg-card: #12121a;
+  --bg-envelope: #171722;
+  --bg-envelope-flap: #212130;
+
+  --text-main: #f8f5ee;
+  --text-muted: #b5ae9e;
+
+  --accent-primary: #d4af37;
+  --accent-secondary: #f3e5ab;
+  --border-subtle: rgba(212, 175, 55, 0.28);
+
+  --seal-bg: linear-gradient(135deg, #f3e5ab 0%, #d4af37 55%, #9e7b1b 100%);
+  --seal-text: #141108;
+  --btn-text: #09090d;
+}
+
+[data-theme="champagne"] {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  --bg-page: #f7f3eb;
+  --bg-card: #ffffff;
+  --bg-envelope: #efe7d6;
+  --bg-envelope-flap: #e4d8c0;
+
+  --text-main: #231f1a;
+  --text-muted: #6e6559;
+
+  --accent-primary: #b08938;
+  --accent-secondary: #8c6820;
+  --border-subtle: rgba(176, 137, 56, 0.32);
+
+  --seal-bg: linear-gradient(135deg, #d7b56d 0%, #b08938 60%, #866420 100%);
+  --seal-text: #ffffff;
+  --btn-text: #ffffff;
+}
+
+[data-theme="floral"] {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  --bg-page: #fbf4f6;
+  --bg-card: #ffffff;
+  --bg-envelope: #f5e4ea;
+  --bg-envelope-flap: #ebd2dc;
+
+  --text-main: #2b1920;
+  --text-muted: #785865;
+
+  --accent-primary: #b85d79;
+  --accent-secondary: #8c3b54;
+  --border-subtle: rgba(184, 93, 121, 0.28);
+
+  --seal-bg: linear-gradient(135deg, #df92aa 0%, #b85d79 60%, #8c3b54 100%);
+  --seal-text: #ffffff;
+  --btn-text: #ffffff;
+}
+
+[data-theme="emerald"] {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  --bg-page: #071914;
+  --bg-card: #0e2620;
+  --bg-envelope: #13332b;
+  --bg-envelope-flap: #1b453a;
+
+  --text-main: #f3f7f5;
+  --text-muted: #a6beb5;
+
+  --accent-primary: #d8b24c;
+  --accent-secondary: #f2dc9b;
+  --border-subtle: rgba(216, 178, 76, 0.3);
+
+  --seal-bg: linear-gradient(135deg, #f2dc9b 0%, #d8b24c 55%, #9c7a24 100%);
+  --seal-text: #071914;
+  --btn-text: #071914;
+}
+
+[data-theme="linen"] {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  --bg-page: #f2efe9;
+  --bg-card: #faf8f5;
+  --bg-envelope: #e5dfd3;
+  --bg-envelope-flap: #d8d0c0;
+
+  --text-main: #1f2421;
+  --text-muted: #5c6660;
+
+  --accent-primary: #7c583c;
+  --accent-secondary: #4e6656;
+  --border-subtle: rgba(124, 88, 60, 0.26);
+
+  --seal-bg: linear-gradient(135deg, #9c7456 0%, #7c583c 60%, #583c26 100%);
+  --seal-text: #ffffff;
+  --btn-text: #ffffff;
+}
+[data-theme="royal"] {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  --bg-page: #19070c;
+  --bg-card: #260c14;
+  --bg-envelope: #33101b;
+  --bg-envelope-flap: #451625;
+
+  --text-main: #fbf4f6;
+  --text-muted: #cbb0b8;
+
+  --accent-primary: #dfb652;
+  --accent-secondary: #f5e2a8;
+  --border-subtle: rgba(223, 182, 82, 0.3);
+
+  --seal-bg: linear-gradient(135deg, #f5e2a8 0%, #dfb652 55%, #9c7724 100%);
+  --seal-text: #19070c;
+  --btn-text: #19070c;
+}
+
+[data-theme="midnight"] {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  --bg-page: #070e1a;
+  --bg-card: #0e1a2e;
+  --bg-envelope: #14243e;
+  --bg-envelope-flap: #1c3154;
+
+  --text-main: #f2f6fc;
+  --text-muted: #9fb2cc;
+
+  --accent-primary: #c5d1e0;
+  --accent-secondary: #eef3f9;
+  --border-subtle: rgba(197, 209, 224, 0.28);
+
+  --seal-bg: linear-gradient(135deg, #eef3f9 0%, #b8c7d9 55%, #7c8fa6 100%);
+  --seal-text: #070e1a;
+  --btn-text: #070e1a;
+}
+
+[data-theme="terracotta"] {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  --bg-page: #f8f1ec;
+  --bg-card: #ffffff;
+  --bg-envelope: #efe1d7;
+  --bg-envelope-flap: #e3cfc1;
+
+  --text-main: #291c16;
+  --text-muted: #6e5950;
+
+  --accent-primary: #b85a3a;
+  --accent-secondary: #5e7866;
+  --border-subtle: rgba(184, 90, 58, 0.28);
+
+  --seal-bg: linear-gradient(135deg, #d67d5e 0%, #b85a3a 60%, #8a3f26 100%);
+  --seal-text: #ffffff;
+  --btn-text: #ffffff;
+}[data-theme="royal"] {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  --bg-page: #19070c;
+  --bg-card: #260c14;
+  --bg-envelope: #33101b;
+  --bg-envelope-flap: #451625;
+
+  --text-main: #fbf4f6;
+  --text-muted: #cbb0b8;
+
+  --accent-primary: #dfb652;
+  --accent-secondary: #f5e2a8;
+  --border-subtle: rgba(223, 182, 82, 0.3);
+
+  --seal-bg: linear-gradient(135deg, #f5e2a8 0%, #dfb652 55%, #9c7724 100%);
+  --seal-text: #19070c;
+  --btn-text: #19070c;
+}
+
+[data-theme="midnight"] {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  --bg-page: #070e1a;
+  --bg-card: #0e1a2e;
+  --bg-envelope: #14243e;
+  --bg-envelope-flap: #1c3154;
+
+  --text-main: #f2f6fc;
+  --text-muted: #9fb2cc;
+
+  --accent-primary: #c5d1e0;
+  --accent-secondary: #eef3f9;
+  --border-subtle: rgba(197, 209, 224, 0.28);
+
+  --seal-bg: linear-gradient(135deg, #eef3f9 0%, #b8c7d9 55%, #7c8fa6 100%);
+  --seal-text: #070e1a;
+  --btn-text: #070e1a;
+}
+
+[data-theme="terracotta"] {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  --bg-page: #f8f1ec;
+  --bg-card: #ffffff;
+  --bg-envelope: #efe1d7;
+  --bg-envelope-flap: #e3cfc1;
+
+  --text-main: #291c16;
+  --text-muted: #6e5950;
+
+  --accent-primary: #b85a3a;
+  --accent-secondary: #5e7866;
+  --border-subtle: rgba(184, 90, 58, 0.28);
+
+  --seal-bg: linear-gradient(135deg, #d67d5e 0%, #b85a3a 60%, #8a3f26 100%);
+  --seal-text: #ffffff;
+  --btn-text: #ffffff;
+}

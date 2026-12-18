@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="luxe">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KARTA-APP — Carton Gala &amp; Prestige</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/themes.css" />
+  <link rel="stylesheet" href="css/base.css" />
+</head>
+<body class="antialiased selection:bg-amber-500/30">
+
+  <!-- BARRE DE DÉMO -->
+  <div class="fixed top-0 inset-x-0 z-40 px-4 py-2 flex items-center justify-between text-xs backdrop-blur-md border-b"
+       style="background-color: rgba(15, 15, 20, 0.8); border-color: var(--border-subtle); color: #f8f5ee;">
+    <div class="flex items-center gap-3">
+      <a href="index.html#modeles"
+         class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md border text-neutral-200 hover:text-white transition"
+         style="border-color: var(--border-subtle);">
+        &larr; Modèles
+      </a>
+      <span class="hidden sm:inline font-semibold tracking-wider uppercase text-amber-400">Template Gala VIP</span>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <label for="theme-switcher" class="hidden sm:inline text-neutral-300">Couleur :</label>
+      <select id="theme-switcher">
+        <option value="luxe">Luxe Noir &amp; Or</option>
+        <option value="champagne">Classique Champagne</option>
+        <option value="floral">Floral Romantique</option>
+        <option value="emerald">Royal Émeraude &amp; Or</option>
+        <option value="linen">Minimaliste Côte / Lin</option>
+        <option value="royal">Royal Bordeaux &amp; Or</option>
+        <option value="midnight">Nuit Céleste &amp; Argent</option>
+        <option value="terracotta">Soleil Terracotta &amp; Sauge</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- 1. ENVELOPPE & SCEAU -->
+  <div id="envelope-overlay">
+    <p class="text-xs uppercase tracking-[0.28em] mb-6" style="color: var(--accent-primary);">
+      Carton d'Invitation Officiel
+    </p>
+
+    <div id="envelope-box" class="envelope-wrapper">
+      <div class="envelope-flap"></div>
+      <button id="open-seal-btn" class="wax-seal" aria-label="Ouvrir l'invitation">
+        <span id="seal-monogram">M &amp; S</span>
+      </button>
+
+      <div class="text-center px-4 z-10">
+        <p class="text-[11px] uppercase tracking-widest mb-1" style="color: var(--text-muted);">
+          Invitation réservée à
+        </p>
+        <h2 id="envelope-guest-name" class="font-display text-xl font-semibold">
+          Cher(e) Invité(e)
+        </h2>
+      </div>
+    </div>
+
+    <p class="text-xs mt-6 animate-pulse" style="color: var(--text-muted);">
+      Brisez le sceau pour ouvrir votre carton VIP
+    </p>
+  </div>
+
+  <audio id="bg-music" loop></audio>
+  <button id="music-toggle" class="music-btn hidden" aria-label="Musique">♪</button>
+
+  <!-- 2. CONTENU FORMAT CARTON D'INVITATION DOUBLE CADRE -->
+  <main id="invitation-content" class="max-w-2xl mx-auto px-4 pt-20 pb-20">
+    <div class="rounded-3xl p-2 border shadow-2xl" style="border-color: var(--accent-primary); background-color: var(--bg-card);">
+      <div class="rounded-2xl border p-6 sm:p-10 space-y-8" style="border-color: var(--border-subtle);">
+
+        <!-- Médaillon photo + Titres -->
+        <section class="text-center space-y-4">
+          <p class="text-xs uppercase tracking-[0.3em]" style="color: var(--accent-primary);">
+            Réception de Prestige
+          </p>
+
+          <div class="w-36 h-36 sm:w-44 sm:h-44 mx-auto rounded-full p-1.5 border-2 shadow-xl overflow-hidden"
+               style="border-color: var(--accent-primary);">
+            <img id="hero-photo" src="" alt="Photo principale" class="w-full h-full object-cover rounded-full" />
+          </div>
+
+          <h1 id="couple-title" class="font-display text-4xl sm:text-5xl font-bold tracking-tight pt-1">
+            Marc &amp; Sarah
+          </h1>
+
+          <p id="couple-tagline" class="text-sm max-w-md mx-auto leading-relaxed" style="color: var(--text-muted);">
+            Ont l'honneur de vous convier à leur soirée de célébration
+          </p>
+
+          <div class="inline-block px-5 py-2 rounded-full border text-xs uppercase tracking-[0.2em] font-semibold"
+               style="border-color: var(--accent-primary); color: var(--accent-primary);">
+            <span id="event-date-label">Samedi 19 Juin 2027</span>
+          </div>
+        </section>
+
+        <!-- Compte à rebours en bandeau -->
+        <section class="grid grid-cols-4 gap-2 py-4 border-y text-center" style="border-color: var(--border-subtle);">
+          <div>
+            <span id="cd-days" class="font-display text-2xl sm:text-3xl font-bold block">00</span>
+            <span class="text-[10px] uppercase tracking-widest" style="color: var(--text-muted);">Jours</span>
+          </div>
+          <div>
+            <span id="cd-hours" class="font-display text-2xl sm:text-3xl font-bold block">00</span>
+            <span class="text-[10px] uppercase tracking-widest" style="color: var(--text-muted);">Heures</span>
+          </div>
+          <div>
+            <span id="cd-mins" class="font-display text-2xl sm:text-3xl font-bold block">00</span>
+            <span class="text-[10px] uppercase tracking-widest" style="color: var(--text-muted);">Min</span>
+          </div>
+          <div>
+            <span id="cd-secs" class="font-display text-2xl sm:text-3xl font-bold block">00</span>
+            <span class="text-[10px] uppercase tracking-widest" style="color: var(--text-muted);">Sec</span>
+          </div>
+        </section>
+
+        <!-- Programme -->
+        <section class="space-y-4">
+          <div class="text-center">
+            <p class="text-xs uppercase tracking-[0.25em]" style="color: var(--accent-primary);">Protocole &amp; Horaires</p>
+            <h2 class="font-display text-2xl font-bold mt-1">Programme de la Soirée</h2>
+          </div>
+          <div id="schedule-list" class="space-y-3"></div>
+        </section>
+
+        <!-- Formulaire RSVP -->
+        <section class="rounded-2xl p-6 space-y-5 border" style="background-color: var(--bg-page); border-color: var(--border-subtle);">
+          <div class="text-center space-y-1">
+            <p class="text-xs uppercase tracking-[0.2em]" style="color: var(--accent-primary);">
+              Accréditation &amp; RSVP
+            </p>
+            <h2 class="font-display text-2xl font-bold">Confirmer votre présence</h2>
+            <p class="text-xs" style="color: var(--text-muted);">
+              Invitation nominative : <strong id="welcome-guest-name" class="font-semibold">Cher(e) Invité(e)</strong>
+            </p>
+          </div>
+
+          <form id="rsvp-form" class="space-y-4">
+            <div class="grid grid-cols-2 gap-3">
+              <label class="cursor-pointer">
+                <input type="radio" name="attendance" value="yes" checked class="peer sr-only" />
+                <div class="rounded-xl p-3 text-center text-sm font-medium border transition peer-checked:font-semibold"
+                     style="border-color: var(--border-subtle); background-color: var(--bg-card);">
+                  J'assisterai
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="attendance" value="no" class="peer sr-only" />
+                <div class="rounded-xl p-3 text-center text-sm font-medium border transition peer-checked:font-semibold"
+                     style="border-color: var(--border-subtle); background-color: var(--bg-card);">
+                  Je ne pourrai pas
+                </div>
+              </label>
+            </div>
+
+            <div>
+              <label for="rsvp-drink" class="block text-xs uppercase tracking-wider mb-1.5" style="color: var(--text-muted);">
+                Boisson souhaitée
+              </label>
+              <select id="rsvp-drink"
+                      class="w-full rounded-xl px-3.5 py-2.5 text-sm border focus:outline-none"
+                      style="background-color: var(--bg-card); border-color: var(--border-subtle); color: var(--text-main);">
+              </select>
+            </div>
+
+            <div>
+              <label for="rsvp-note" class="block text-xs uppercase tracking-wider mb-1.5" style="color: var(--text-muted);">
+                Message aux hôtes
+              </label>
+              <textarea id="rsvp-note" rows="2" placeholder="Votre message..."
+                        class="w-full rounded-xl px-3.5 py-2.5 text-sm border focus:outline-none"
+                        style="background-color: var(--bg-card); border-color: var(--border-subtle); color: var(--text-main);"></textarea>
+            </div>
+
+            <button type="submit"
+                    class="w-full py-3.5 rounded-xl font-semibold text-sm tracking-wide uppercase transition hover:opacity-90"
+                    style="background: var(--seal-bg); color: var(--seal-text);">
+              Obtenir mon Pass VIP QR Code
+            </button>
+          </form>
+        </section>
+
+        <!-- Message si absence -->
+        <div id="declined-message" class="hidden rounded-2xl p-6 text-center space-y-2 border" style="border-color: var(--border-subtle);">
+          <h3 class="font-display text-xl font-semibold">Réponse enregistrée</h3>
+          <p class="text-sm" style="color: var(--text-muted);">
+            Merci de nous avoir prévenus. Nous espérons vous revoir très prochainement.
+          </p>
+        </div>
+
+        <!-- Billet QR Code -->
+        <section id="ticket-section" class="hidden rounded-2xl p-6 text-center space-y-4 border-2"
+                 style="background-color: var(--bg-page); border-color: var(--accent-primary);">
+          <p class="text-xs uppercase tracking-[0.25em]" style="color: var(--accent-primary);">
+            Pass d'Accès VIP &bull; QR Code
+          </p>
+          <h3 id="ticket-guest-name" class="font-display text-2xl font-bold">Invité</h3>
+
+          <div class="flex justify-center gap-4 text-xs py-2 border-y" style="border-color: var(--border-subtle);">
+            <div>
+              <span class="block uppercase" style="color: var(--text-muted);">Table / Zone</span>
+              <strong id="ticket-table" class="text-sm">Table VIP</strong>
+            </div>
+            <div class="w-px" style="background-color: var(--border-subtle);"></div>
+            <div>
+              <span class="block uppercase" style="color: var(--text-muted);">Places</span>
+              <strong id="ticket-seats" class="text-sm">1 place</strong>
+            </div>
+          </div>
+
+          <p class="text-xs" style="color: var(--text-muted);">
+            Boisson réservée : <strong id="ticket-drink"></strong>
+          </p>
+
+          <div class="inline-block p-3 bg-white rounded-xl shadow-md">
+            <div id="qrcode-box"></div>
+          </div>
+
+          <p class="text-[11px]" style="color: var(--text-muted);">
+            Conservez ce pass sur votre téléphone pour le contrôle d'accès.
+          </p>
+        </section>
+
+      </div>
+    </div>
+
+    <footer class="text-center text-xs pt-6" style="color: var(--text-muted);">
+      Propulsé par <span class="font-semibold" style="color: var(--accent-primary);">KARTA-APP</span>
+    </footer>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
