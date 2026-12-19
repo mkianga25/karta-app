@@ -208,3 +208,70 @@ function startCountdown(targetDateStr) {
   update();
   setInterval(update, 1000);
 }
+
+import { supabase } from "./supabase-client.js";
+
+export function getEventSlugFromUrl() {
+  const params = new URLSearchParams(window.location.search);
+  return (params.get("event") || "mavungu-2026").trim() || "mavungu-2026";
+}
+
+export async function initSupabaseRsvp(formSelector = "#rsvp-form") {
+  const form = document.querySelector(formSelector);
+  if (!form) return;
+
+  const params = new URLSearchParams(window.location.search);
+  const eventSlug = getEventSlugFromUrl();
+  const guestParam = (params.get("guest") || "").trim();
+
+  const nameEl = form.querySelector(
+    '[name="guest_name"], [name="name"], #rsvp-name, input[type="text"]'
+  );
+  const phoneEl = form.querySelector(
+    '[name="phone"], [name="tel"], #rsvp-phone, input[type="tel"]'
+  );
+  const drinkEl = form.querySelector('#rsvp-drink, [name="drink"], select');
+  const noteEl = form.querySelector('#rsvp-note, #rsvp-message, [name="message"], textarea');
+
+  if (nameEl && guestParam && !nameEl.value) {
+    nameEl.value = guestParam;
+  }
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const checkedAttendance = form.querySelector('input[name="attendance"]:checked');
+    const rawAttendance = (checkedAttendance?.value || "yes").toLowerCase();
+    const attendance = rawAttendance === "no" || rawAttendance === "absent" ? "no" : "yes";
+
+    const guestName = (nameEl?.value || guestParam || "Invité").trim();
+    const phone = (phoneEl?.value || "").trim() || null;
+    const drink = (drinkEl?.value || "").trim() || null;
+    const message = (noteEl?.value || "").trim() || null;
+
+    const submitBtn = form.querySelector('[type="submit"]');
+    if (submitBtn) submitBtn.disabled = true;
+
+    const { error } = await supabase.from("guestbook").insert([
+      {
+        event_slug: eventSlug,
+        guest_name: guestName,
+        phone,
+        attendance,
+        drink,
+        message,
+      },
+    ]);
+
+    if (submitBtn) submitBtn.disabled = false;
+
+    if (error) {
+      alert(`Erreur lors de l'envoi : ${error.message}`);
+      return;
+    }
+
+    form.reset();
+    if (nameEl && guestParam) nameEl.value = guestParam;
+    alert("Merci ! Votre confirmation a bien été enregistrée.");
+  });
+}

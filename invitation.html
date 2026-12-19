@@ -251,6 +251,9 @@
 
   <!-- Scripts de l'application -->
   <script src="js/config.js"></script>
-  <script src="js/app.js"></script>
+  <script type="module">
+  import { initSupabaseRsvp } from "./js/app.js";
+  initSupabaseRsvp();
+</script>
 </body>
 </html>

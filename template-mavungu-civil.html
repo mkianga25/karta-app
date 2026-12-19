@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="champagne">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KARTA-APP — Template Mavungu Cérémonie</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/themes.css" />
+  <link rel="stylesheet" href="css/base.css" />
+
+  <style>
+    body { background: #050505; margin: 0; }
+    .mavungu-col {
+      width: 100%; max-width: 430px; margin: 0 auto;
+      position: relative; overflow-x: hidden; background: #060606;
+    }
+    .mavungu-hero {
+      position: relative; min-height: 100svh;
+      display: flex; flex-direction: column; justify-content: flex-end; align-items: center;
+      text-align: center; padding: 0 20px 28px;
+    }
+    .mavungu-hero::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0.08) 42%, rgba(0,0,0,0.78) 78%, #060606 100%);
+      pointer-events: none;
+    }
+    .mavungu-mid { position: relative; padding: 36px 22px 44px; background-color: #060606; }
+    .mavungu-mid-bg {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; object-position: center 25%; opacity: 0.24; pointer-events: none;
+    }
+    .mavungu-mid-veil {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, #060606 0%, rgba(6,6,6,0.55) 18%, rgba(6,6,6,0.55) 82%, #060606 100%);
+      pointer-events: none;
+    }
+    .mavungu-field {
+      width: 100%; border-radius: 10px; padding: 12px 14px; font-size: 13px;
+      color: #f5efe2; background: rgba(215, 210, 202, 0.26);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+    }
+    .mavungu-field::placeholder { color: rgba(245, 239, 226, 0.65); }
+    .mavungu-field option { background: #141210; color: #f5efe2; }
+    @keyframes mavunguHeartRise {
+      0% { transform: translate3d(0, 105vh, 0) scale(0.75); opacity: 0; }
+      15% { opacity: 0.72; }
+      85% { opacity: 0.55; }
+      100% { transform: translate3d(var(--dx, 12px), -10vh, 0) scale(1.05); opacity: 0; }
+    }
+    .mavungu-heart {
+      position: fixed; top: 0; color: var(--accent-primary); pointer-events: none; z-index: 25;
+      animation: mavunguHeartRise var(--dur, 7.5s) linear var(--delay, 0s) infinite;
+      text-shadow: 0 0 8px rgba(212, 175, 55, 0.45);
+    }
+  </style>
+</head>
+<body id="top" class="antialiased">
+
+  <div class="fixed top-0 inset-x-0 z-40 px-3 py-1.5 flex items-center justify-between text-[11px] backdrop-blur-md border-b"
+       style="background-color: rgba(10, 9, 8, 0.85); border-color: var(--border-subtle); color: #f8f5ee;">
+    <a href="index.html#modeles" class="px-2 py-0.5 rounded border" style="border-color: var(--border-subtle);">
+      &larr; Modèles
+    </a>
+    <select id="theme-switcher" class="text-[11px]">
+      <option value="luxe">Luxe Noir &amp; Or</option>
+      <option value="champagne">Classique Champagne</option>
+      <option value="floral">Floral Romantique</option>
+      <option value="emerald">Royal Émeraude &amp; Or</option>
+      <option value="linen">Minimaliste Côte / Lin</option>
+      <option value="royal">Royal Bordeaux &amp; Or</option>
+      <option value="midnight">Nuit Céleste &amp; Argent</option>
+      <option value="terracotta">Soleil Terracotta &amp; Sauge</option>
+    </select>
+  </div>
+
+  <div id="envelope-overlay">
+    <p class="text-xs uppercase tracking-[0.28em] mb-6" style="color: var(--accent-primary);">
+      Cérémonie &amp; Réception
+    </p>
+    <div id="envelope-box" class="envelope-wrapper">
+      <div class="envelope-flap"></div>
+      <button id="open-seal-btn" class="wax-seal" aria-label="Ouvrir l'invitation">
+        <span id="seal-monogram">F &amp; V</span>
+      </button>
+      <div class="text-center px-4 z-10">
+        <p class="text-[11px] uppercase tracking-widest mb-1" style="color: var(--text-muted);">À l'attention de</p>
+        <h2 id="envelope-guest-name" class="font-display text-xl font-semibold">Couple Moïse</h2>
+      </div>
+    </div>
+    <p class="text-xs mt-6 animate-pulse" style="color: var(--text-muted);">Touchez le sceau pour ouvrir</p>
+  </div>
+
+  <audio id="bg-music" loop></audio>
+  <button id="music-toggle" class="music-btn hidden" aria-label="Musique">♪</button>
+  <div id="mavungu-hearts-layer" aria-hidden="true"></div>
+
+  <main id="invitation-content" class="mavungu-col">
+    <section class="mavungu-hero">
+      <img id="hero-photo" src="" alt="Mariés" class="absolute inset-0 w-full h-full object-cover object-top" />
+      <div class="relative z-10 w-full space-y-2">
+        <h1 id="couple-title" class="font-display text-5xl font-bold uppercase tracking-wide text-[#f2d99b]">
+          Fidèle &amp; Vasthi
+        </h1>
+        <div class="flex items-center justify-center gap-3 text-xs uppercase tracking-[0.22em] text-white">
+          <span>Samedi</span>
+          <span class="font-display text-4xl font-bold text-[#f2d99b]">18</span>
+          <span>Juillet</span>
+        </div>
+        <p id="event-date-label" class="text-xs tracking-[0.25em] text-[#e4c476]">2026</p>
+        <p id="couple-tagline" class="font-display italic text-sm text-white/95 leading-snug pt-1">
+          Un seul cœur, une même promesse devant Dieu et nos familles.
+        </p>
+        <p class="text-[11px] font-semibold tracking-[0.22em] uppercase text-[#f2d99b] pt-1">
+          Cérémonie &amp; Dîner de Gala
+        </p>
+      </div>
+    </section>
+
+    <section class="mavungu-mid">
+      <img id="watermark-photo" src="" alt="" class="mavungu-mid-bg" />
+      <div class="mavungu-mid-veil"></div>
+
+      <div class="relative z-10 text-center space-y-7">
+        <div class="space-y-3">
+          <h2 id="welcome-guest-name" class="font-display text-3xl font-semibold text-[#f2d99b]">Couple Moïse</h2>
+          <p class="text-sm leading-relaxed text-white/95">
+            Nous avons l'honneur de vous convier à partager la célébration de notre union.
+          </p>
+          <p class="text-sm text-white/95">
+            Table : <strong id="ticket-table" class="text-[#f2d99b]">Écosse</strong> &bull;
+            Accès : <span id="ticket-seats">2 places</span>
+          </p>
+        </div>
+
+        <div id="schedule-list" class="space-y-2 text-left text-xs text-white/90"></div>
+
+        <div class="grid grid-cols-4 gap-1.5 text-[10px] text-white/75">
+          <div><span id="cd-days" class="font-display text-sm text-[#f2d99b] block">00</span>J</div>
+          <div><span id="cd-hours" class="font-display text-sm text-[#f2d99b] block">00</span>H</div>
+          <div><span id="cd-mins" class="font-display text-sm text-[#f2d99b] block">00</span>M</div>
+          <div><span id="cd-secs" class="font-display text-sm text-[#f2d99b] block">00</span>S</div>
+        </div>
+
+        <div class="space-y-3 pt-1">
+          <p class="text-xs text-white/90">Pass d'accès &amp; localisation</p>
+          <div class="inline-block p-3 bg-white rounded-xl">
+            <div id="qrcode-box"></div>
+          </div>
+          <div>
+            <button type="button" id="download-qr-btn"
+                    class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-[11px] font-bold uppercase tracking-wider text-[#1a1305]"
+                    style="background: linear-gradient(135deg, #d7b154, #9f7521);">
+              Télécharger ici &darr;
+            </button>
+          </div>
+        </div>
+
+        <div class="space-y-4 pt-4">
+          <h3 class="font-display text-3xl text-white">Livre d'or</h3>
+          <form id="rsvp-form" class="space-y-3 text-left">
+            <div class="grid grid-cols-2 gap-2">
+              <label class="cursor-pointer">
+                <input type="radio" name="attendance" value="yes" checked class="peer sr-only" />
+                <div class="rounded-lg py-2 text-center text-xs border border-[#d4af37]/40 bg-black/40 text-white">Présent(e)</div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="attendance" value="no" class="peer sr-only" />
+                <div class="rounded-lg py-2 text-center text-xs border border-[#d4af37]/40 bg-black/40 text-white">Absent(e)</div>
+              </label>
+            </div>
+            <input type="text" placeholder="Saisissez votre nom" class="mavungu-field" />
+            <input type="tel" placeholder="Saisissez votre numéro de téléphone" class="mavungu-field" />
+            <select id="rsvp-drink" class="mavungu-field"></select>
+            <textarea id="rsvp-note" rows="4" placeholder="Saisissez votre message" class="mavungu-field"></textarea>
+            <button type="submit"
+                    class="w-full py-3.5 rounded-xl text-xs font-bold uppercase tracking-[0.18em] text-[#1a1305]"
+                    style="background: linear-gradient(135deg, #d7b154, #9f7521);">
+              Envoyer le message &#10148;
+            </button>
+          </form>
+
+          <div id="declined-message" class="hidden text-xs text-white/85 pt-2">Merci pour votre réponse.</div>
+          <section id="ticket-section" class="hidden pt-3 space-y-1 text-xs text-white/90">
+            <p>Billet confirmé pour <strong id="ticket-guest-name" class="text-[#f2d99b]"></strong></p>
+            <p>Boisson : <strong id="ticket-drink"></strong></p>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <footer class="relative min-h-[72svh] flex flex-col justify-end items-center text-center pb-10 px-4">
+      <img id="closing-photo" src="" alt="Vive les mariés" class="absolute inset-0 w-full h-full object-cover object-top" />
+      <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent"></div>
+      <div class="relative z-10 space-y-1">
+        <p class="font-display text-4xl font-bold text-[#f2d99b]">Fidèle &amp; Vasthi</p>
+        <p class="font-display text-2xl font-semibold text-white">Vive les mariés !</p>
+      </div>
+      <a href="#top" aria-label="Retour en haut"
+         class="fixed bottom-5 right-5 z-30 w-10 h-10 rounded-full flex items-center justify-center shadow-lg text-[#1a1305] font-bold"
+         style="background: linear-gradient(135deg, #e5c46b, #b68a32);">
+        &uarr;
+      </a>
+    </footer>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    const heroEl = document.getElementById("hero-photo");
+    const wmEl = document.getElementById("watermark-photo");
+    const closeEl = document.getElementById("closing-photo");
+    const syncMavungu = () => {
+      if (heroEl && heroEl.src) {
+        if (wmEl) wmEl.src = heroEl.src;
+        if (closeEl) closeEl.src = heroEl.src;
+      }
+    };
+    heroEl?.addEventListener("load", syncMavungu);
+    setTimeout(syncMavungu, 350);
+
+    const heartsLayer = document.getElementById("mavungu-hearts-layer");
+    if (heartsLayer) {
+      for (let i = 0; i < 20; i++) {
+        const h = document.createElement("span");
+        h.className = "mavungu-heart";
+        h.textContent = "♥";
+        const dur = 6.5 + Math.random() * 5.5;
+        h.style.left = `${Math.random() * 100}%`;
+        h.style.fontSize = `${11 + Math.random() * 10}px`;
+        h.style.setProperty("--dur", `${dur}s`);
+        h.style.setProperty("--delay", `${-(Math.random() * dur)}s`);
+        h.style.setProperty("--dx", `${(Math.random() * 34 - 17).toFixed(1)}px`);
+        heartsLayer.appendChild(h);
+      }
+    }
+
+    document.getElementById("download-qr-btn")?.addEventListener("click", () => {
+      const c = document.querySelector("#qrcode-box canvas");
+      const img = document.querySelector("#qrcode-box img");
+      const src = c ? c.toDataURL("image/png") : img?.src;
+      if (!src) return;
+      const a = document.createElement("a");
+      a.href = src;
+      a.download = "pass-mavungu-ceremonie.png";
+      a.click();
+    });
+  </script>
+  <script type="module">
+    import { initSupabaseRsvp } from "./js/app.js";
+    initSupabaseRsvp();
+  </script>
+</body>
+</html>

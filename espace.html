@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KARTA-APP — Mon Espace Organisateur</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-[#0b0908] text-[#f8f5ee] antialiased">
+  <header class="border-b border-white/10 px-4 py-4">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-4">
+      <a href="index.html" class="text-xs uppercase tracking-widest text-[#d4af37]">&larr; Accueil</a>
+      <h1 class="text-lg font-semibold">Mon Espace — Karta-App</h1>
+      <div class="flex items-center gap-2">
+        <input id="event-slug" type="text" value="mavungu-2026"
+               class="rounded-lg bg-[#141216] border border-white/15 px-3 py-1.5 text-xs text-[#f3e5ab]" />
+        <button id="refresh-btn" type="button"
+                class="px-3 py-1.5 rounded-lg text-xs border border-white/15 hover:border-[#d4af37]">
+          Actualiser
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+    <!-- Générateur de lien invité -->
+    <section class="lg:col-span-4 p-6 rounded-2xl bg-[#141216] border border-white/10 space-y-4 h-fit">
+      <h2 class="text-base font-semibold text-[#f3e5ab]">Nouvel invité</h2>
+
+      <label class="block text-xs text-[#b5ae9e]">
+        Template
+        <select id="tpl-select" class="mt-1 w-full rounded-lg bg-[#0b0908] border border-white/15 px-3 py-2 text-sm text-white">
+          <option value="template-mavungu-demo.html">Mavungu Démo</option>
+          <option value="template-mavungu-civil.html">Mavungu Cérémonie</option>
+          <option value="invitation.html">Classique</option>
+          <option value="template-editorial.html">Éditorial</option>
+          <option value="template-gala.html">Gala VIP</option>
+        </select>
+      </label>
+
+      <label class="block text-xs text-[#b5ae9e]">
+        Thème
+        <select id="theme-select" class="mt-1 w-full rounded-lg bg-[#0b0908] border border-white/15 px-3 py-2 text-sm text-white">
+          <option value="luxe">Luxe Noir &amp; Or</option>
+          <option value="champagne">Champagne</option>
+          <option value="floral">Floral</option>
+          <option value="emerald">Émeraude</option>
+          <option value="linen">Lin</option>
+          <option value="royal">Bordeaux</option>
+          <option value="midnight">Minuit</option>
+          <option value="terracotta">Terracotta</option>
+        </select>
+      </label>
+
+      <label class="block text-xs text-[#b5ae9e]">
+        Nom de l’invité
+        <input id="guest-name" type="text" placeholder="Ex. Couple Moïse"
+               class="mt-1 w-full rounded-lg bg-[#0b0908] border border-white/15 px-3 py-2 text-sm text-white" />
+      </label>
+
+      <div class="grid grid-cols-2 gap-3">
+        <label class="block text-xs text-[#b5ae9e]">
+          Table
+          <input id="guest-table" type="text" placeholder="Écosse"
+                 class="mt-1 w-full rounded-lg bg-[#0b0908] border border-white/15 px-3 py-2 text-sm text-white" />
+        </label>
+        <label class="block text-xs text-[#b5ae9e]">
+          Places
+          <input id="guest-seats" type="number" min="1" value="2"
+                 class="mt-1 w-full rounded-lg bg-[#0b0908] border border-white/15 px-3 py-2 text-sm text-white" />
+        </label>
+      </div>
+
+      <div id="generated-link" class="p-3 rounded-xl bg-black/50 border border-white/10 text-[11px] break-all text-[#d4af37]">—</div>
+
+      <div class="flex gap-2">
+        <button id="save-guest" type="button"
+                class="flex-1 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider text-[#0b0908]"
+                style="background: linear-gradient(135deg, #f3e5ab, #d4af37);">
+          Enregistrer &amp; Copier
+        </button>
+        <a id="wa-share" target="_blank" rel="noopener"
+           class="px-4 py-2.5 rounded-xl text-xs font-semibold bg-[#1f6f43] text-white">
+          WhatsApp
+        </a>
+      </div>
+      <p id="status-msg" class="text-xs text-[#b5ae9e]"></p>
+    </section>
+
+    <!-- Colonne droite : Invités + Réponses RSVP / Livre d'or -->
+    <div class="lg:col-span-8 space-y-6">
+      <section class="p-6 rounded-2xl bg-[#141216] border border-white/10 space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-base font-semibold text-[#f3e5ab]">Invités &amp; Check-in Jour J</h2>
+          <span id="guest-count" class="text-xs text-[#b5ae9e]">Chargement...</span>
+        </div>
+        <div id="guest-list" class="space-y-2.5"></div>
+      </section>
+
+      <section class="p-6 rounded-2xl bg-[#141216] border border-white/10 space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-base font-semibold text-[#f3e5ab]">Confirmations RSVP &amp; Livre d'or</h2>
+          <span id="rsvp-count" class="text-xs text-[#b5ae9e]">0 réponse</span>
+        </div>
+        <div id="guestbook-list" class="space-y-2.5"></div>
+      </section>
+    </div>
+  </main>
+
+  <script type="module">
+    import { supabase } from "./js/supabase-client.js";
+
+    const els = {
+      slug: document.getElementById("event-slug"),
+      tpl: document.getElementById("tpl-select"),
+      theme: document.getElementById("theme-select"),
+      name: document.getElementById("guest-name"),
+      table: document.getElementById("guest-table"),
+      seats: document.getElementById("guest-seats"),
+      link: document.getElementById("generated-link"),
+      wa: document.getElementById("wa-share"),
+      status: document.getElementById("status-msg"),
+      guestList: document.getElementById("guest-list"),
+      guestCount: document.getElementById("guest-count"),
+      gbList: document.getElementById("guestbook-list"),
+      gbCount: document.getElementById("rsvp-count"),
+    };
+
+    function buildUrl() {
+      const base = new URL(els.tpl.value, window.location.href);
+      base.searchParams.set("event", els.slug.value.trim() || "mavungu-2026");
+      base.searchParams.set("theme", els.theme.value);
+      if (els.name.value.trim()) base.searchParams.set("guest", els.name.value.trim());
+      if (els.table.value.trim()) base.searchParams.set("table", els.table.value.trim());
+      base.searchParams.set("seats", els.seats.value || "1");
+      const url = base.toString();
+      els.link.textContent = url;
+      const text = encodeURIComponent(`Bonjour ${els.name.value.trim() || ""}, voici votre invitation : ${url}`);
+      els.wa.href = `https://wa.me/?text=${text}`;
+      return url;
+    }
+
+    async function loadAll() {
+      const slug = els.slug.value.trim() || "mavungu-2026";
+      const [{ data: guests, error: gErr }, { data: messages, error: mErr }] = await Promise.all([
+        supabase.from("guests").select("*").eq("event_slug", slug).order("created_at", { ascending: false }),
+        supabase.from("guestbook").select("*").eq("event_slug", slug).order("created_at", { ascending: false })
+      ]);
+
+      if (gErr || mErr) {
+        els.status.textContent = `Erreur Supabase : ${(gErr || mErr).message}`;
+        return;
+      }
+
+      els.guestCount.textContent = `${guests.length} invité(s)`;
+      els.guestList.innerHTML = guests.map((g) => `
+        <div class="p-3.5 rounded-xl bg-[#0b0908] border border-white/10 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <p class="text-sm font-semibold">${g.name} <span class="text-xs text-[#d4af37]">&bull; Table ${g.table_name || "-"}</span></p>
+            <p class="text-[11px] text-[#b5ae9e]">${g.seats} place(s) &bull; ${g.checked_in ? "Entrée validée" : "En attente"}</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button data-id="${g.id}" data-checked="${g.checked_in}" class="checkin-btn px-2.5 py-1 rounded text-[11px] border border-[#d4af37]/50 text-[#f3e5ab]">
+              ${g.checked_in ? "Annuler" : "Valider entrée"}
+            </button>
+            <a href="${g.invite_url}" target="_blank" class="px-2.5 py-1 rounded text-[11px] bg-white/10">Ouvrir</a>
+            <button data-del="${g.id}" class="del-btn px-2 py-1 rounded text-[11px] text-red-400 hover:bg-red-500/10">✕</button>
+          </div>
+        </div>
+      `).join("") || `<p class="text-xs text-[#b5ae9e]">Aucun invité enregistré pour cet événement.</p>`;
+
+      els.gbCount.textContent = `${messages.length} réponse(s)`;
+      els.gbList.innerHTML = messages.map((m) => `
+        <div class="p-3.5 rounded-xl bg-[#0b0908] border border-white/10 space-y-1">
+          <div class="flex items-center justify-between text-xs">
+            <strong class="text-white">${m.guest_name} ${m.phone ? `(${m.phone})` : ""}</strong>
+            <span class="${m.attendance === "yes" ? "text-emerald-400" : "text-rose-400"}">
+              ${m.attendance === "yes" ? `Présent • ${m.drink || "Boisson non précisée"}` : "Absent"}
+            </span>
+          </div>
+          ${m.message ? `<p class="text-xs text-[#b5ae9e] italic">« ${m.message} »</p>` : ""}
+        </div>
+      `).join("") || `<p class="text-xs text-[#b5ae9e]">Aucune confirmation reçue pour l’instant.</p>`;
+    }
+
+    document.getElementById("save-guest").addEventListener("click", async () => {
+      const invite_url = buildUrl();
+      const payload = {
+        event_slug: els.slug.value.trim() || "mavungu-2026",
+        name: els.name.value.trim() || "Invité",
+        table_name: els.table.value.trim() || null,
+        seats: Number(els.seats.value) || 1,
+        template_file: els.tpl.value,
+        theme: els.theme.value,
+        invite_url
+      };
+
+      const { error } = await supabase.from("guests").insert([payload]);
+      if (error) {
+        els.status.textContent = `Erreur : ${error.message}`;
+        return;
+      }
+
+      try { await navigator.clipboard.writeText(invite_url); } catch (_) {}
+      els.status.textContent = "Invité enregistré dans Supabase et lien copié !";
+      els.name.value = "";
+      loadAll();
+    });
+
+    els.guestList.addEventListener("click", async (e) => {
+      const checkBtn = e.target.closest(".checkin-btn");
+      if (checkBtn) {
+        const next = checkBtn.dataset.checked !== "true";
+        await supabase.from("guests").update({
+          checked_in: next,
+          checked_in_at: next ? new Date().toISOString() : null
+        }).eq("id", checkBtn.dataset.id);
+        loadAll();
+      }
+      const delBtn = e.target.closest(".del-btn");
+      if (delBtn) {
+        await supabase.from("guests").delete().eq("id", delBtn.dataset.del);
+        loadAll();
+      }
+    });
+
+    [els.slug, els.tpl, els.theme, els.name, els.table, els.seats].forEach((el) => el.addEventListener("input", buildUrl));
+    document.getElementById("refresh-btn").addEventListener("click", loadAll);
+
+    buildUrl();
+    loadAll();
+  </script>
+</body>
+</html>
