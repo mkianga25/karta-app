@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Espace Couple — KARTA-APP</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    body {
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      background-color: #0b0908;
+      color: #f8f5ee;
+    }
+    .font-display {
+      font-family: "Cormorant Garamond", Georgia, serif;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+
+  <!-- ÉCRAN 1 : CONNEXION PAR CODE WHATSAPP -->
+  <section id="login-screen" class="min-h-screen flex items-center justify-center px-4 py-12">
+    <div class="w-full max-w-sm space-y-6 text-center">
+      <div class="space-y-1.5">
+        <p class="text-[11px] font-semibold tracking-[0.25em] uppercase text-emerald-400">
+          MARIÉS
+        </p>
+        <h1 class="font-display text-3xl sm:text-4xl font-semibold">
+          Espace couple
+        </h1>
+        <p class="text-xs text-[#a89f91] leading-relaxed">
+          Entrez le code reçu par WhatsApp pour consulter RSVP, boissons et livre d'or.
+        </p>
+      </div>
+
+      <form id="code-form" class="space-y-4 text-left">
+        <div>
+          <label for="access-code-input" class="block text-[11px] text-[#c9c1b4] mb-1.5">
+            Code reçu par WhatsApp
+          </label>
+          <input
+            id="access-code-input"
+            type="text"
+            required
+            autocomplete="off"
+            placeholder="KARTA-XXXXXX"
+            class="w-full rounded-xl bg-[#14110f] border border-white/15 px-4 py-3 text-sm uppercase tracking-wider text-white placeholder-[#6b6359] focus:outline-none focus:border-emerald-400 transition"
+          />
+        </div>
+
+        <p id="login-error" class="hidden text-xs text-rose-400"></p>
+
+        <button
+          id="login-btn"
+          type="submit"
+          class="w-full rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#07160f] font-semibold text-xs tracking-wider uppercase py-3.5 transition"
+        >
+          ACCÉDER À MON ÉVÉNEMENT
+        </button>
+      </form>
+
+      <div class="pt-1">
+        <a href="./espaces.html" class="text-xs text-[#a89f91] underline underline-offset-4 hover:text-white transition">
+          Retour aux espaces
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ÉCRAN 2 : TABLEAU DE BORD DES MARIÉS -->
+  <section id="dashboard-screen" class="hidden max-w-4xl mx-auto px-4 sm:px-6 py-8 space-y-8">
+    <!-- Barre supérieure -->
+    <div class="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-5">
+      <div>
+        <p class="text-[11px] font-semibold tracking-[0.22em] uppercase text-emerald-400">
+          ESPACE MARIÉS • SUIVI EN DIRECT
+        </p>
+        <h2 id="event-title" class="font-display text-3xl sm:text-4xl font-semibold mt-0.5">
+          Mariage
+        </h2>
+        <p id="event-meta" class="text-xs text-[#a89f91] mt-1"></p>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <button
+          id="refresh-btn"
+          type="button"
+          class="px-3.5 py-2 rounded-xl border border-white/15 text-xs text-[#d6cfc2] hover:bg-white/5 transition"
+        >
+          Actualiser
+        </button>
+        <button
+          id="logout-btn"
+          type="button"
+          class="px-3.5 py-2 rounded-xl border border-rose-500/30 text-xs text-rose-300 hover:bg-rose-500/10 transition"
+        >
+          Quitter
+        </button>
+      </div>
+    </div>
+
+    <!-- Compteurs clés -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+      <div class="rounded-2xl border border-white/10 bg-[#14110f] p-4">
+        <p class="text-[11px] text-[#a89f91]">Réponses reçues</p>
+        <p id="stat-total" class="text-2xl font-bold text-white mt-1">0</p>
+      </div>
+      <div class="rounded-2xl border border-emerald-500/25 bg-[#101815] p-4">
+        <p class="text-[11px] text-emerald-300/80">Présences confirmées</p>
+        <p id="stat-yes" class="text-2xl font-bold text-emerald-400 mt-1">0</p>
+      </div>
+      <div class="rounded-2xl border border-rose-500/20 bg-[#181112] p-4">
+        <p class="text-[11px] text-rose-300/80">Absences signalées</p>
+        <p id="stat-no" class="text-2xl font-bold text-rose-400 mt-1">0</p>
+      </div>
+      <div class="rounded-2xl border border-[#d4af37]/25 bg-[#16130f] p-4">
+        <p class="text-[11px] text-[#d4af37]/80">Boissons choisies</p>
+        <p id="stat-drinks" class="text-2xl font-bold text-[#d4af37] mt-1">0</p>
+      </div>
+    </div>
+
+    <!-- Répartition des boissons -->
+    <div class="rounded-2xl border border-white/10 bg-[#14110f] p-5 space-y-3">
+      <h3 class="text-sm font-semibold text-white">Préférences boissons</h3>
+      <div id="drinks-summary" class="flex flex-wrap gap-2 text-xs text-[#a89f91]">
+        Aucune préférence enregistrée pour l'instant.
+      </div>
+    </div>
+
+    <!-- Liste RSVP & Livre d'or -->
+    <div class="rounded-2xl border border-white/10 bg-[#14110f] p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-sm font-semibold text-white">Confirmations & Livre d'or</h3>
+        <span id="entries-count" class="text-xs text-[#a89f91]">0 entrée</span>
+      </div>
+
+      <div id="rsvp-list" class="divide-y divide-white/10">
+        <p class="py-6 text-center text-xs text-[#a89f91]">Chargement...</p>
+      </div>
+    </div>
+  </section>
+
+  <script type="module">
+    import { supabase } from "./js/supabase-client.js";
+
+    const STORAGE_KEY = "karta_couple_code";
+    const loginScreen = document.getElementById("login-screen");
+    const dashboardScreen = document.getElementById("dashboard-screen");
+    const codeForm = document.getElementById("code-form");
+    const codeInput = document.getElementById("access-code-input");
+    const loginError = document.getElementById("login-error");
+    const loginBtn = document.getElementById("login-btn");
+
+    let currentEvent = null;
+
+    function showError(msg) {
+      loginError.textContent = msg;
+      loginError.classList.remove("hidden");
+    }
+
+    function clearError() {
+      loginError.textContent = "";
+      loginError.classList.add("hidden");
+    }
+
+    async function verifyCodeAndLoad(rawCode) {
+      const code = (rawCode || "").trim().toUpperCase();
+      if (!code) return;
+
+      clearError();
+      loginBtn.disabled = true;
+      loginBtn.textContent = "VÉRIFICATION...";
+
+      const { data: eventData, error } = await supabase
+        .from("events")
+        .select("*")
+        .eq("access_code", code)
+        .maybeSingle();
+
+      loginBtn.disabled = false;
+      loginBtn.textContent = "ACCÉDER À MON ÉVÉNEMENT";
+
+      if (error || !eventData) {
+        localStorage.removeItem(STORAGE_KEY);
+        showError("Code invalide ou introuvable. Vérifiez le code reçu par WhatsApp.");
+        return;
+      }
+
+      currentEvent = eventData;
+      localStorage.setItem(STORAGE_KEY, code);
+
+      document.getElementById("event-title").textContent = eventData.couple_name;
+      const formattedDate = eventData.event_date
+        ? new Date(eventData.event_date + "T00:00:00").toLocaleDateString("fr-FR", {
+            day: "numeric",
+            month: "long",
+            year: "numeric",
+          })
+        : "";
+      document.getElementById("event-meta").textContent = formattedDate
+        ? `Date : ${formattedDate} • Code : ${eventData.access_code}`
+        : `Code : ${eventData.access_code}`;
+
+      loginScreen.classList.add("hidden");
+      dashboardScreen.classList.remove("hidden");
+
+      await loadDashboardData(eventData.event_slug);
+    }
+
+    async function loadDashboardData(eventSlug) {
+      const { data: rows, error } = await supabase
+        .from("guestbook")
+        .select("*")
+        .eq("event_slug", eventSlug)
+        .order("created_at", { ascending: false });
+
+      if (error) {
+        console.error(error);
+        return;
+      }
+
+      const entries = rows || [];
+      const yesCount = entries.filter((r) => {
+  const a = (r.attendance || "").trim().toLowerCase();
+  return a.includes("oui") || a === "yes" || a === "confirmed";
+}).length;
+
+const noCount = entries.filter((r) => {
+  const a = (r.attendance || "").trim().toLowerCase();
+  return a.includes("non") || a === "no" || a === "declined";
+}).length;
+
+      const drinkCounts = {};
+      let totalDrinks = 0;
+      entries.forEach((r) => {
+        const d = (r.drink || "").trim();
+        if (d) {
+          drinkCounts[d] = (drinkCounts[d] || 0) + 1;
+          totalDrinks += 1;
+        }
+      });
+
+      document.getElementById("stat-total").textContent = entries.length;
+      document.getElementById("stat-yes").textContent = yesCount;
+      document.getElementById("stat-no").textContent = noCount;
+      document.getElementById("stat-drinks").textContent = totalDrinks;
+      document.getElementById("entries-count").textContent =
+        `${entries.length} ${entries.length > 1 ? "entrées" : "entrée"}`;
+
+      const drinksSummary = document.getElementById("drinks-summary");
+      const drinkKeys = Object.keys(drinkCounts);
+      if (drinkKeys.length === 0) {
+        drinksSummary.innerHTML = `<span class="text-xs text-[#a89f91]">Aucune préférence enregistrée pour l'instant.</span>`;
+      } else {
+        drinksSummary.innerHTML = drinkKeys
+          .map(
+            (name) =>
+              `<span class="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs text-[#f8f5ee]">${name} : <strong class="text-[#d4af37]">${drinkCounts[name]}</strong></span>`
+          )
+          .join("");
+      }
+
+      const listEl = document.getElementById("rsvp-list");
+      if (entries.length === 0) {
+        listEl.innerHTML = `<p class="py-6 text-center text-xs text-[#a89f91]">Aucune réponse enregistrée pour le moment.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = entries
+        .map((item) => {
+          const att = (item.attendance || "").trim().toLowerCase();
+const isYes = att.includes("oui") || att === "yes" || att === "confirmed";
+          const badgeClass = isYes
+            ? "bg-emerald-500/15 text-emerald-300 border-emerald-500/30"
+            : "bg-rose-500/15 text-rose-300 border-rose-500/30";
+
+          return `
+            <div class="py-4 flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+              <div class="space-y-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="font-semibold text-sm text-white">${item.guest_name || "Invité"}</span>
+                  ${
+                    item.attendance
+                      ? `<span class="text-[11px] px-2.5 py-0.5 rounded-full border ${badgeClass}">${item.attendance}</span>`
+                      : ""
+                  }
+                  ${
+                    item.drink
+                      ? `<span class="text-[11px] px-2.5 py-0.5 rounded-full bg-[#d4af37]/15 text-[#d4af37] border border-[#d4af37]/30">${item.drink}</span>`
+                      : ""
+                  }
+                </div>
+                ${
+                  item.message
+                    ? `<p class="text-xs text-[#c9c1b4] italic">« ${item.message} »</p>`
+                    : ""
+                }
+              </div>
+              <span class="text-[11px] text-[#7a7165] shrink-0">
+                ${item.created_at ? new Date(item.created_at).toLocaleDateString("fr-FR") : ""}
+              </span>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    codeForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      verifyCodeAndLoad(codeInput.value);
+    });
+
+    document.getElementById("refresh-btn").addEventListener("click", () => {
+      if (currentEvent) loadDashboardData(currentEvent.event_slug);
+    });
+
+    document.getElementById("logout-btn").addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEY);
+      currentEvent = null;
+      codeInput.value = "";
+      dashboardScreen.classList.add("hidden");
+      loginScreen.classList.remove("hidden");
+    });
+
+    // Reconnexion automatique si déjà saisi
+    const savedCode = localStorage.getItem(STORAGE_KEY);
+    if (savedCode) {
+      codeInput.value = savedCode;
+      verifyCodeAndLoad(savedCode);
+    }
+  </script>
+</body>
+</html>

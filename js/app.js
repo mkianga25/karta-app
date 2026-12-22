@@ -222,32 +222,26 @@ export async function initSupabaseRsvp(formSelector = "#rsvp-form") {
 
   const params = new URLSearchParams(window.location.search);
   const eventSlug = getEventSlugFromUrl();
-  const guestParam = (params.get("guest") || "").trim();
+  const guestParam = params.get("guest") || "";
 
-  const nameEl = form.querySelector(
-    '[name="guest_name"], [name="name"], #rsvp-name, input[type="text"]'
-  );
-  const phoneEl = form.querySelector(
-    '[name="phone"], [name="tel"], #rsvp-phone, input[type="tel"]'
-  );
-  const drinkEl = form.querySelector('#rsvp-drink, [name="drink"], select');
-  const noteEl = form.querySelector('#rsvp-note, #rsvp-message, [name="message"], textarea');
-
-  if (nameEl && guestParam && !nameEl.value) {
-    nameEl.value = guestParam;
+  const nameInput = form.querySelector('[name="guest_name"], [name="name"], #rsvp-name');
+  if (nameInput && guestParam && !nameInput.value) {
+    nameInput.value = guestParam;
   }
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
 
-    const checkedAttendance = form.querySelector('input[name="attendance"]:checked');
-    const rawAttendance = (checkedAttendance?.value || "yes").toLowerCase();
+    const data = new FormData(form);
+    const guestName =
+      (data.get("guest_name") || data.get("name") || nameInput?.value || guestParam || "Invité")
+        .toString()
+        .trim();
+    const phone = (data.get("phone") || "").toString().trim() || null;
+    const rawAttendance = (data.get("attendance") || "yes").toString().toLowerCase();
     const attendance = rawAttendance === "no" || rawAttendance === "absent" ? "no" : "yes";
-
-    const guestName = (nameEl?.value || guestParam || "Invité").trim();
-    const phone = (phoneEl?.value || "").trim() || null;
-    const drink = (drinkEl?.value || "").trim() || null;
-    const message = (noteEl?.value || "").trim() || null;
+    const drink = (data.get("drink") || "").toString().trim() || null;
+    const message = (data.get("message") || "").toString().trim() || null;
 
     const submitBtn = form.querySelector('[type="submit"]');
     if (submitBtn) submitBtn.disabled = true;
@@ -271,7 +265,6 @@ export async function initSupabaseRsvp(formSelector = "#rsvp-form") {
     }
 
     form.reset();
-    if (nameEl && guestParam) nameEl.value = guestParam;
     alert("Merci ! Votre confirmation a bien été enregistrée.");
   });
 }

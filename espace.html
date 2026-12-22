@@ -7,6 +7,46 @@
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="min-h-screen bg-[#0b0908] text-[#f8f5ee] antialiased">
+  <!-- ÉCRAN VERROU ADMIN -->
+  <section id="admin-lock-screen" class="min-h-screen flex items-center justify-center px-4 py-12">
+    <div class="w-full max-w-sm rounded-2xl border border-[#d4af37]/30 bg-[#14110f] p-6 space-y-5 text-center">
+      <div class="space-y-1">
+        <p class="text-[11px] font-semibold tracking-[0.22em] uppercase text-[#d4af37]">
+          ACCÈS PRIVÉ
+        </p>
+        <h1 class="text-2xl font-semibold text-white">Espace Administrateur</h1>
+        <p class="text-xs text-[#a89f91]">
+          Saisissez votre code PIN pour gérer les événements et liens.
+        </p>
+      </div>
+
+      <form id="admin-pin-form" class="space-y-3 text-left">
+        <input
+          id="admin-pin-input"
+          type="password"
+          required
+          placeholder="Code PIN admin"
+          class="w-full rounded-xl bg-[#0b0908] border border-white/15 px-4 py-3 text-sm text-white placeholder-[#6b6359] focus:outline-none focus:border-[#d4af37]"
+        />
+        <p id="admin-pin-error" class="hidden text-xs text-rose-400">
+          Code PIN incorrect.
+        </p>
+        <button
+          type="submit"
+          class="w-full rounded-xl bg-[#d4af37] hover:bg-[#e2c04d] text-[#0b0908] font-semibold text-xs uppercase tracking-wider py-3 transition"
+        >
+          Déverrouiller
+        </button>
+      </form>
+
+      <a href="./espaces.html" class="inline-block text-xs text-[#a89f91] hover:text-white transition">
+        ← Retour aux espaces
+      </a>
+    </div>
+  </section>
+
+  <!-- CONTENU ADMIN (MASQUÉ TANT QUE VERROUILLÉ) -->
+  <div id="admin-app-shell" class="hidden">
   <header class="border-b border-white/10 px-4 py-4">
     <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-4">
       <a href="index.html" class="text-xs uppercase tracking-widest text-[#d4af37]">&larr; Accueil</a>
@@ -17,6 +57,10 @@
         <button id="refresh-btn" type="button"
                 class="px-3 py-1.5 rounded-lg text-xs border border-white/15 hover:border-[#d4af37]">
           Actualiser
+        </button>
+        <button id="admin-lock-btn" type="button"
+          class="px-3 py-1.5 rounded-lg text-xs border border-rose-500/30 text-rose-300 hover:bg-rose-500/10">
+          Verrouiller
         </button>
       </div>
     </div>
@@ -229,6 +273,50 @@
 
     buildUrl();
     loadAll();
+  </script>
+  <script>
+    (function () {
+      const ADMIN_PIN = "KARTA-2026"; // À personnaliser avant mise en ligne
+      const SESSION_KEY = "karta_admin_unlocked";
+
+      const lockScreen = document.getElementById("admin-lock-screen");
+      const appShell = document.getElementById("admin-app-shell");
+      const pinForm = document.getElementById("admin-pin-form");
+      const pinInput = document.getElementById("admin-pin-input");
+      const pinError = document.getElementById("admin-pin-error");
+      const lockBtn = document.getElementById("admin-lock-btn");
+
+      function applyState(unlocked) {
+        if (unlocked) {
+          lockScreen.classList.add("hidden");
+          appShell.classList.remove("hidden");
+        } else {
+          appShell.classList.add("hidden");
+          lockScreen.classList.remove("hidden");
+        }
+      }
+
+      applyState(sessionStorage.getItem(SESSION_KEY) === "1");
+
+      pinForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (pinInput.value.trim() === ADMIN_PIN) {
+          pinError.classList.add("hidden");
+          sessionStorage.setItem(SESSION_KEY, "1");
+          applyState(true);
+        } else {
+          pinError.classList.remove("hidden");
+        }
+      });
+
+      if (lockBtn) {
+        lockBtn.addEventListener("click", () => {
+          sessionStorage.removeItem(SESSION_KEY);
+          pinInput.value = "";
+          applyState(false);
+        });
+      }
+    })();
   </script>
 </body>
 </html>
